@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Development · Link Center</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#134b61">
+<link rel="icon" type="image/svg+xml" href="logo/logo.svg">
+<link rel="apple-touch-icon" href="logo/logo.svg">
+<style>
+  :root {
+    --brand: #1F6E8C;
+    --brand-2: #2aa3c2;
+    --deep: #0d3446;
+    --accent: #F2A65A;
+    --ink: #13242c;
+    --muted: #5f727a;
+    --glass: rgba(255, 255, 255, .12);
+    --glass-line: rgba(255, 255, 255, .22);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    font: 15px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: #fff;
+    background: linear-gradient(165deg, #1b6f8f 0%, #134b61 45%, var(--deep) 100%);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* latar bergerak */
+  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(60px); opacity: .55;
+    animation: float 18s ease-in-out infinite alternate;
+  }
+  .b1 { width: 420px; height: 420px; background: #3fc1dc; top: -120px; left: -100px; }
+  .b2 { width: 360px; height: 360px; background: var(--accent); bottom: -140px; right: -80px; opacity: .35; animation-duration: 22s; }
+  .b3 { width: 280px; height: 280px; background: #7b8cff; top: 40%; left: 60%; opacity: .25; animation-duration: 26s; }
+  .grain {
+    position: absolute; inset: 0; opacity: .06;
+    background-image: radial-gradient(#fff 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  @keyframes float {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(60px, 40px) scale(1.12); }
+  }
+
+  .page {
+    position: relative; z-index: 1;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: max(40px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(36px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+
+  /* hero */
+  .hero {
+    text-align: center;
+    padding: 30px 22px 22px;
+    border-radius: 28px;
+    background: var(--glass);
+    border: 1px solid var(--glass-line);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+    animation: rise .7s ease both;
+  }
+  .logo {
+    width: 92px; height: 92px; margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid; place-items: center;
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, .12), 0 12px 30px rgba(0, 0, 0, .3);
+  }
+  .logo img { width: 66px; height: 66px; animation: spin 60s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .greet {
+    display: inline-block; margin: 0 0 8px;
+    padding: 4px 14px; border-radius: 999px;
+    background: rgba(255, 255, 255, .14);
+    font-size: 13px;
+  }
+  .kicker { margin: 4px 0 2px; font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; opacity: .9; }
+  h1 { margin: 0; font-size: 38px; line-height: 1.1; letter-spacing: -.01em; }
+  .grad {
+    background: linear-gradient(90deg, #ffd29a, var(--accent), #ffb88a);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { margin: 10px auto 0; max-width: 380px; opacity: .85; font-size: 14px; }
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    margin-top: 20px;
+  }
+  .stats div {
+    padding: 10px 6px; border-radius: 16px;
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(255, 255, 255, .14);
+  }
+  .stats b { display: block; font-size: 20px; line-height: 1.2; }
+  .stats span { font-size: 11px; opacity: .75; text-transform: uppercase; letter-spacing: .06em; }
+
+  /* kategori */
+  h2 {
+    display: flex; align-items: center; gap: 10px;
+    margin: 30px 4px 12px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: rgba(255, 255, 255, .85);
+    animation: rise .6s ease both;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+  h2::before {
+    content: ""; width: 10px; height: 10px; border-radius: 3px;
+    background: var(--c1);
+    box-shadow: 0 0 12px var(--c1);
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.3), transparent); }
+
+  /* tombol link */
+  .btn {
+    position: relative;
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 12px;
+    padding: 14px 14px 14px 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .96);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+    animation: rise .6s ease both;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+  .btn::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+    background: linear-gradient(180deg, var(--c1), var(--c2));
+  }
+  .btn::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.7) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform .6s ease;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0, 0, 0, .28); }
+    .btn:hover::after { transform: translateX(100%); }
+    .btn:hover .go { background: var(--brand); color: #fff; transform: translateX(3px); }
+  }
+  .btn:active { transform: scale(.985); }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .ico {
+    flex: none;
+    width: 48px; height: 48px; border-radius: 14px;
+    display: grid; place-items: center;
+    font-size: 24px;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--c1) 45%, transparent);
+  }
+  .txt { flex: 1; min-width: 0; }
+  .txt b { display: block; font-size: 15.5px; }
+  .txt span { display: block; color: var(--muted); font-size: 13px; }
+  .go {
+    flex: none;
+    width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: #eef5f8; color: var(--brand);
+    font-size: 16px; font-weight: 700;
+    transition: background .2s, color .2s, transform .2s;
+  }
+
+  footer {
+    margin-top: 30px; text-align: center;
+    font-size: 12px; color: rgba(255, 255, 255, .65);
+  }
+  footer b { color: rgba(255, 255, 255, .9); font-weight: 600; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 32px; }
+    .page { padding-top: 18px; }
+    .hero { padding: 24px 16px 18px; border-radius: 24px; }
+    .stats b { font-size: 18px; }
+    .btn { padding: 13px 12px 13px 14px; gap: 12px; }
+    .ico { width: 44px; height: 44px; font-size: 22px; }
+  }
+  /* PC: halaman lebih lebar, tombol 2 kolom */
+  @media (min-width: 900px) {
+    .page { max-width: 980px; padding-top: 56px; }
+    .hero { padding: 36px 40px 28px; }
+    h1 { font-size: 48px; }
+    .sub { font-size: 16px; max-width: 520px; }
+    .stats { max-width: 560px; margin-left: auto; margin-right: auto; }
+    .grup { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grup .btn { margin-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <span class="grain"></span>
+</div>
+
+<div class="page">
+  <section class="hero">
+    <div class="logo"><img src="logo/logo.svg" alt="Logo Link Center"></div>
+    <p class="greet" id="greet">Halo, Tim 👋</p>
+    <p class="kicker">Project Development</p>
+    <h1><span class="grad">Link Center</span></h1>
+    <p class="sub">Satu halaman untuk semua sistem, data, dan dokumen tim.</p>
+    <div class="stats">
+      <div><b id="nLink">0</b><span>Link aktif</span></div>
+      <div><b id="nKat">0</b><span>Kategori</span></div>
+      <div><b id="tgl">-</b><span>Hari ini</span></div>
+    </div>
+  </section>
+
+  <main id="isi"></main>
+
+  <footer><b>Project Development</b> · Link Center · Anemone Indonesia</footer>
+</div>
+
+<script src="links.js"></script>
+<script>
+  const WARNA = [
+    ["#2aa3c2", "#1F6E8C"],
+    ["#F2A65A", "#e0784a"],
+    ["#7b8cff", "#5a5fd6"],
+    ["#3ccf91", "#1f9e6e"],
+    ["#ff7aa2", "#d9487a"],
+  ];
+
+  const jam = new Date().getHours();
+  const sapa = jam < 11 ? "Selamat pagi" : jam < 15 ? "Selamat siang" : jam < 18 ? "Selamat sore" : "Selamat malam";
+  document.getElementById("greet").textContent = `${sapa}, Tim 👋`;
+  document.getElementById("tgl").textContent =
+    new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+
+  const isi = document.getElementById("isi");
+  const urut = [...KATEGORI, ...new Set(LINKS.map((l) => l.kategori).filter((k) => !KATEGORI.includes(k)))];
+  let i = 0, nKat = 0;
+
+  urut.forEach((k, idx) => {
+    const daftar = LINKS.filter((l) => l.kategori === k);
+    if (!daftar.length) return;
+    const [c1, c2] = WARNA[nKat % WARNA.length];
+    nKat++;
+
+    const h = document.createElement("h2");
+    h.textContent = k;
+    h.style.cssText = `--c1:${c1};--i:${i++}`;
+    isi.append(h);
+    const grup = document.createElement("div");
+    grup.className = "grup";
+    isi.append(grup);
+
+    for (const l of daftar) {
+      const a = document.createElement("a");
+      a.className = "btn";
+      a.href = l.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.style.cssText = `--c1:${c1};--c2:${c2};--i:${i++}`;
+
+      const ico = document.createElement("span");
+      ico.className = "ico";
+      ico.textContent = l.ikon || "🔗";
+
+      const txt = document.createElement("span");
+      txt.className = "txt";
+      const b = document.createElement("b");
+      b.textContent = l.judul;
+      txt.append(b);
+      if (l.ket) {
+        const s = document.createElement("span");
+        s.textContent = l.ket;
+        txt.append(s);
+      }
+
+      const go = document.createElement("span");
+      go.className = "go";
+      go.textContent = "→";
+
+      a.append(ico, txt, go);
+      grup.append(a);
+    }
+  });
+
+  document.getElementById("nLink").textContent = LINKS.length;
+  document.getElementById("nKat").textContent = nKat;
+</script>
+</body>
+</html>
