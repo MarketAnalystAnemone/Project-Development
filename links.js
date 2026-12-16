@@ -8,6 +8,7 @@ const KATEGORI = [
   "Data Wilayah & Outlet",
   "Monitoring & KPI",
   "Live Maps",
+  "Website Pendukung",
   "Lainnya",
 ];
 
@@ -53,5 +54,40 @@ const LINKS = [
     url: "https://script.google.com/macros/s/AKfycbyuD5MTHb0mL77iVFYrxCKoHZj7Yy-EUz7b3qozqiziPeTytatdYJGM60Icy7qfNRlGsA/exec",
     kategori: "Monitoring & KPI",
     ket: "Dashboard KPI digital",
+  },
+  {
+    judul: "Detail Data PAUD (TK-KB-RA)",
+    ikon: "🧸",
+    url: "https://referensi.data.kemendikdasmen.go.id/satpen/paud/000000/0",
+    kategori: "Website Pendukung",
+    ket: "Referensi data sekolah PAUD per wilayah, Kemendikdasmen",
+  },
+  {
+    judul: "Detail Data SD + MI",
+    ikon: "🏫",
+    url: "https://referensi.data.kemendikdasmen.go.id/satpen/dikdas/000000/0",
+    kategori: "Website Pendukung",
+    ket: "Referensi data sekolah SD dan MI per wilayah, Kemendikdasmen",
+  },
+  {
+    judul: "Jumlah Siswa",
+    ikon: "👧",
+    url: "https://data.kemendikdasmen.go.id/data-induk/pd/jumlah-per-wilayah",
+    kategori: "Website Pendukung",
+    ket: "Jumlah peserta didik per wilayah, Kemendikdasmen",
+  },
+  {
+    judul: "Database Jumlah Sekolah (Alternatif)",
+    ikon: "🔢",
+    url: "https://data.kemendikdasmen.go.id/data-induk/satpen/jumlah",
+    kategori: "Website Pendukung",
+    ket: "Jumlah satuan pendidikan per wilayah, Kemendikdasmen",
+  },
+  {
+    judul: "Aset Desain Interior",
+    ikon: "🛋️",
+    url: "https://www.bimobject.com/en",
+    kategori: "Website Pendukung",
+    ket: "Cari objek 3D dan aset desain interior (BIMobject)",
   },
 ];
