@@ -8,6 +8,7 @@ const KATEGORI = [
   "Data Wilayah & Outlet",
   "Monitoring & KPI",
   "Live Maps",
+  "Dokumentasi Project Development",
   "Website Pendukung",
   "Lainnya",
 ];
@@ -89,5 +90,33 @@ const LINKS = [
     url: "https://www.bimobject.com/en",
     kategori: "Website Pendukung",
     ket: "Cari objek 3D dan aset desain interior (BIMobject)",
+  },
+  {
+    judul: "Survey Final",
+    ikon: "📋",
+    url: "https://drive.google.com/drive/folders/1bc6B-_POgYdqDuHZXIbwRNEzs8ng7aen",
+    kategori: "Dokumentasi Project Development",
+    ket: "Folder Drive hasil survey final lokasi",
+  },
+  {
+    judul: "Persetujuan Lokasi",
+    ikon: "✅",
+    url: "https://drive.google.com/drive/folders/1aH3Hx6MvmW0lQtsVzA40QKdcc7C2ZrGw",
+    kategori: "Dokumentasi Project Development",
+    ket: "Folder Drive dokumen persetujuan lokasi",
+  },
+  {
+    judul: "Area Proteksi",
+    ikon: "🛡️",
+    url: "https://drive.google.com/drive/folders/1nvh2SM05Rdu0Sdxetkw9diRb8iY0Rak5",
+    kategori: "Dokumentasi Project Development",
+    ket: "Folder Drive dokumen area proteksi outlet",
+  },
+  {
+    judul: "Surat Pernyataan Area Proteksi Franchisee",
+    ikon: "📝",
+    url: "https://drive.google.com/drive/folders/1RTqe6ReVZCLM2KYlWpYFbRWRxavcOhne",
+    kategori: "Dokumentasi Project Development",
+    ket: "Folder Drive surat pernyataan area proteksi dari franchisee",
   },
 ];
